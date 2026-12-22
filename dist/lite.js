@@ -31,7 +31,7 @@ export async function lite(look,decode,signal){
    const [tx,ty,tz]=pose.target
    heads.fill(-1)
    for(let i=0;i<n;i++){
-    if(cloud.alphas[i]<12)continue
+    if(cloud.alphas[i]<65)continue
     const bin=Math.max(0,Math.min(2047,1024+(xyz[i*3]*s+xyz[i*3+2]*c)*800|0))
     links[i]=heads[bin];heads[bin]=i
    }
@@ -39,11 +39,11 @@ export async function lite(look,decode,signal){
     const x=xyz[i*3]-tx,y=xyz[i*3+1]-ty,z=xyz[i*3+2]-tz
     const d=1/(pose.distance-x*s-z*c)
     const u=w/2+(x*c-z*s)*f*d|0,v=h/2-y*f*d|0
-    if(u<1||v<1||u>=w-2||v>=h-2)continue
+    if(u<2||v<2||u>=w-2||v>=h-2)continue
     const p=v*w+u
-    for(let j=-1;j<=1;j++)for(let k=-1;k<=1;k++){
+    for(let j=-2;j<=2;j++)for(let k=-2;k<=2;k++){
      const q=p+j*w+k
-     const weight=cloud.alphas[i]*(j&&k ? .10 : j||k ? .19 : .4)|0
+     const weight=Math.max(12,112-24*(j*j+k*k))
      const old=pixels[q],color=colors[i]
      const rb=(((old&0xff00ff)*(256-weight)+(color&0xff00ff)*weight)>>>8)&0xff00ff
      const g=(((old&0xff00)*(256-weight)+(color&0xff00)*weight)>>>8)&0xff00
