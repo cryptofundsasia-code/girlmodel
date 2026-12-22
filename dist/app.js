@@ -90,6 +90,19 @@ function refresh(){
  draw(props)
 }
 const stop=()=>{if(props){props.autoRotate=false;props.targetPose=null;refresh()}}
+// Assemble split assets only when their 3D view is requested.
+async function resolveModel(look,signal){
+ if(!look.modelParts)return look
+ const parts=await Promise.all(look.modelParts.map(async path=>{
+  const response=await fetch(path,{signal})
+  if(!response.ok)throw Error('Không tải được '+path)
+  return response.blob()
+ }))
+ signal.throwIfAborted()
+ const modelUrl=URL.createObjectURL(new Blob(parts,{type:'application/octet-stream'}))
+ signal.addEventListener('abort',()=>URL.revokeObjectURL(modelUrl),{once:true})
+ return {...look,modelUrl}
+}
 async function view(i){
  const token=++generation
  document.body.classList.add('view')
@@ -98,14 +111,14 @@ async function view(i){
  try{
   controller=new AbortController()
   const signal=controller.signal
-  const engine=await import('./viewer.js')
+  const [engine,model]=await Promise.all([import('./viewer.js'),resolveModel(looks[i],signal)])
   if(signal.aborted)return
   const basic=!document.createElement('canvas').getContext('webgl2')
-  const renderer=basic?await (await import('./lite.js')).lite(looks[i],engine.decode,signal):engine.draw
+  const renderer=basic?await (await import('./lite.js')).lite(model,engine.decode,signal):engine.draw
   if(signal.aborted)return
   draw=renderer
   if(token!==generation)return
-  props={look:{...looks[i],title:titles[i].slice(0,2).join(' ')},autoRotate:false,poseNonce:0,
+  props={look:{...model,title:titles[i].slice(0,2).join(' ')},autoRotate:false,poseNonce:0,
     onLoadProgress:()=>{},onUserInteract:stop,onResetView:stop,
     onReady:ready=>{
       if(token!==generation)return

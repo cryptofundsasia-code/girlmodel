@@ -1,5 +1,2 @@
 *.zip
-dist/models/
-dist/posters/
-dist/viewer.js
-dist/looks.js
+__pycache__/
