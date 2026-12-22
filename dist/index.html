@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Girlmodel — Phòng trưng bày thời trang 3D</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;1,500&display=swap">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#e3c59e;--line:#ffffff25;--pad:4vw}
+body{margin:0;background:#0b0b0d;color:#faf6ef;font:14px 'Be Vietnam Pro',Arial,sans-serif}
+button,a{font:inherit;color:inherit;cursor:pointer;background:none;border:0;text-decoration:none;padding:0;transition:.2s}
+button,header,nav,aside,footer,.row,.logo{display:flex;align-items:center;justify-content:center;gap:12px}
+button{min-height:44px}
+button:hover,a:hover,.active,[aria-pressed=true]{color:var(--gold)}
+svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linejoin:round;stroke-linecap:round}
+header{height:84px;padding:0 var(--pad);justify-content:space-between;border-bottom:1px solid var(--line);position:relative;z-index:2}
+.logo{font:21px Georgia;letter-spacing:4px}
+.logo svg{width:36px;height:42px;color:var(--gold);stroke-width:1}
+nav{position:absolute;left:50%;transform:translateX(-50%);gap:40px;height:100%;color:#bbb8b6}
+nav button{height:100%;position:relative}
+.active:after{content:"";height:2px;background:var(--gold);position:absolute;bottom:0;width:100%}
+aside{gap:24px}
+#screen{border-left:1px solid var(--line);padding-left:24px;min-height:24px}
+main{position:relative;height:calc(100svh - 84px);min-height:560px;overflow:hidden;background:radial-gradient(ellipse at 54% 46%,#372f29 0%,#191717 38%,#0b0b0d 76%)}
+#hero{position:absolute;left:54%;transform:translateX(-50%);height:106%;width:auto;top:-3%;mix-blend-mode:lighten;mask-image:linear-gradient(90deg,transparent,#000 18% 82%,transparent);pointer-events:none}
+article{position:absolute;left:6.6%;top:42%;transform:translateY(-50%);max-width:37%;pointer-events:none}
+article button{pointer-events:auto}
+small{display:flex;align-items:center;gap:16px;color:var(--gold);font-size:11px;letter-spacing:3px;text-transform:uppercase;font-weight:500}
+small:before{content:'';width:42px;height:1px;background:currentColor}
+h1{font:500 clamp(45px,min(5.6vw,9vh),102px)/1.15 'Playfair Display',Georgia,serif;margin:24px 0}
+i{color:var(--gold);display:block}
+p{color:#c4bfb9;line-height:1.85;max-width:315px;margin:0 0 32px;font-size:15px}
+.row{justify-content:flex-start;gap:14px}
+.primary{background:#ead1ae;color:#18130f;height:52px;padding:0 28px;border-radius:40px;font-weight:600}
+.primary:hover{background:#fff0db;color:black}
+.circle{border:1px solid #ffffff4a;width:52px;height:52px;border-radius:50%;background:#17161770}
+.circle:hover{border-color:var(--gold)}
+#heart[aria-pressed=true] svg{fill:currentColor}
+#counter{position:absolute;right:5%;top:43%;transform:translateY(-50%);text-align:center}
+#count{font:italic 46px Georgia;margin-bottom:22px}
+#count span{font:17px Georgia;color:#aaa39b;margin-left:8px}
+#counter button{height:44px;width:44px}
+footer{position:absolute;bottom:0;left:0;right:0;padding:76px 0 28px;background:linear-gradient(transparent,#09090ae8 70%);pointer-events:none}
+#strip{display:flex;gap:14px;padding:5px 4vw;overflow:auto;scrollbar-width:none;pointer-events:auto}
+.thumb{position:relative;border:1px solid var(--line);border-radius:9px;background:#19191c;overflow:hidden;flex:none}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block;opacity:.75}
+#strip button{height:clamp(70px,11vh,114px);aspect-ratio:.77}
+.thumb:hover img,.thumb[aria-current=true] img{opacity:1}
+.thumb[aria-current=true]{outline:1.5px solid var(--gold);outline-offset:3px}
+dialog{background:#161516;color:inherit;border:1px solid var(--line);border-radius:18px;width:min(940px,94vw);padding:28px}
+dialog::backdrop{background:#000b;backdrop-filter:blur(10px)}
+h2{font:32px Georgia;margin:0}
+#grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:22px 16px;margin-top:22px}
+#grid button{display:block;text-align:left;font-size:13px}
+#grid .thumb{display:grid;place-items:center;aspect-ratio:3/4;max-height:230px;margin-bottom:10px}
+#stage,.stage-root,.stage-canvas-wrap,.stage-poster{position:absolute;inset:0}
+.stage-canvas-wrap{cursor:grab}
+.stage-poster,.stage-loader,.stage-error{display:grid;place-content:center;text-align:center;gap:14px;background:#0b0b0d}
+.stage-error{position:absolute;inset:0;padding:15px}
+.stage-error small,.loader-kicker{display:none}
+.loader-track{height:2px;background:#555}
+.loader-fill{height:100%;background:var(--gold);transform-origin:left}
+#tools{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);display:flex;background:#1b1b1dee;border-radius:28px;padding:3px 10px;border:1px solid var(--line)}
+#tools button{padding:0 14px;white-space:nowrap;font-size:13px}
+#exit{position:absolute;top:15px;left:var(--pad)}
+#hint{position:absolute;right:var(--pad);top:30px;color:#ccc;font-size:12px;pointer-events:none}
+body:not(.view) :is(#tools,#exit,#hint,#stage),.view :is(article,footer,#hero,#counter){display:none}
+@media(max-width:950px){
+nav{gap:20px}.logo{font-size:17px;letter-spacing:2px}#hero{left:59%}article{left:4%}p{font-size:14px}#counter{right:3%}
+}
+@media(max-width:760px){
+header{height:64px}.logo{gap:6px;font-size:16px}.logo svg{width:28px}aside{gap:14px}#screen{padding-left:12px}#saved span,nav .active{display:none}
+nav{position:static;transform:none;margin-left:auto}nav button{font-size:12px}
+main{height:calc(100svh - 64px);min-height:565px}
+#hero{left:50%;height:93%;top:-2%}
+article{top:auto;bottom:0;left:0;max-width:none;width:100%;padding:130px 5% 113px;transform:none;background:linear-gradient(transparent,#09090ac9 46%,#09090a 85%)}
+small{font-size:9px;letter-spacing:2px;gap:9px}small:before{width:24px}
+h1{font-size:clamp(31px,7.8vw,45px);margin:12px 0 18px}i{display:inline}
+p{display:none}.primary,.circle{height:44px}.circle{width:44px}
+#counter{top:auto;bottom:113px;transform:none;right:5%;z-index:1}
+#count{display:none}.row{gap:9px}footer{padding:0 0 18px}#strip{gap:11px}#strip button{height:67px}
+#hint{top:auto;bottom:85px;left:0;right:0;text-align:center}
+#tools button{padding:0 8px;font-size:11px}
+#grid{grid-template-columns:repeat(2,1fr)}dialog{padding:18px}
+}
+@media(max-width:390px){#screen{display:none}.primary{padding:0 17px}.logo{font-size:14px}}
+@media(max-height:650px) and (min-width:761px){p{display:none}header{height:60px}main{height:calc(100svh - 60px);min-height:420px}footer{padding-bottom:12px}}
+@media(orientation:landscape) and (max-height:500px){.view header{display:none}.view main{height:100svh;min-height:0}#hint{display:none}}
+</style>
+<header>
+<a href="./" class="logo"><svg viewBox="0 0 36 40"><path d="M18 1 34 11V29L18 39 2 29V11Z M2 11 18 21 34 11 M18 1V39 M10 6V24L18 29 26 24V6"/></svg>GIRLMODEL</a>
+<nav><button class="active" id="home">Trình diễn</button><button id="all">Bộ sưu tập</button></nav>
+<aside><button id="saved" aria-label="Đã lưu"><span>Đã lưu</span></button><button id="screen" aria-label="Toàn màn hình"></button></aside>
+</header>
+<main>
+<img id="hero" alt="">
+<div id="stage"></div>
+<article aria-live="polite"><small></small><h1></h1><p></p><div class="row"><button class="primary" id="open3">Xem 3D</button><button class="circle" id="heart" aria-label="Lưu mẫu"></button></div></article>
+<section id="counter"><div id="count"></div><div class="row"><button id="prev" class="circle" aria-label="Mẫu trước"></button><button id="next" class="circle" aria-label="Mẫu tiếp theo"></button></div></section>
+<footer><div id="strip"></div></footer>
+<button id="exit">Quay lại</button><div id="hint">Kéo để xoay · Cuộn hoặc chụm để thu phóng</div>
+<div id="tools"><button>Toàn cảnh</button><button>Cận cảnh</button><button>Mặt sau</button><button>Tự xoay</button></div>
+</main>
+<dialog><div class="row" style="justify-content:space-between"><h2></h2><button class="circle" id="close" aria-label="Đóng">✕</button></div><div id="grid"></div></dialog>
+<script src="looks.js"></script>
+<script src="app.js"></script>
+</html>
